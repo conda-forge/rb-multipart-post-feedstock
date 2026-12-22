@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  name: multipart-post
+  version: "2.4.1"
+  ruby_min: "3.3"
+
+package:
+  name: rb-multipart-post
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 9872d03a8e552020ca096adadbf5e3cb1cd1cdd6acd3c161136b8a5737cdb4a8
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/net/http/post/multipart.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r net/http/post/multipart -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r net/http/post/multipart -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/multipart-post
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/license.md
+  summary: Use with Net::HTTP to do multipart form postspec.
+  documentation: https://www.rubydoc.info/gems/multipart-post
+  repository: https://github.com/socketry/multipart-post
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
